@@ -130,7 +130,7 @@ let printing_env = ref Env.empty
 (* When printing, it is important to only observe the
    current printing environment, without reading any new
    cmi present on the file system *)
-let in_printing_env f = Env.without_cmis f !printing_env
+let in_printing_env f = f !printing_env
 
 let human_unique n id = Printf.sprintf "%s/%d" (Ident.name id) n
 
@@ -770,11 +770,15 @@ let set_printing_env env =
     else env
 
 let wrap_printing_env env f =
-  set_printing_env (Env.update_short_paths env); reset_naming_context ();
-  try_finally f ~always:(fun () -> set_printing_env Env.empty)
+  let prev_env = !printing_env in
+  Shorter_paths.restore_ignored_paths None;
+  set_printing_env env; reset_naming_context ();
+  try_finally f ~always:(fun () ->
+    Shorter_paths.restore_ignored_paths None;
+    set_printing_env prev_env)
 
 let wrap_printing_env ?error:_ env f =
-  Env.without_cmis (wrap_printing_env env) f
+  wrap_printing_env env f
 
 let wrap_printing_env_error env f =
   let wrap (loc : _ Location.loc) =
@@ -791,11 +795,11 @@ let wrap_printing_env_error env f =
     source = err.source
   }
 
-type type_result = Short_paths.type_result =
+type type_result = Shorter_paths.type_result =
   | Nth of int
   | Path of int list option * Path.t
 
-type type_resolution = Short_paths.type_resolution =
+type type_resolution = Shorter_paths.type_resolution =
   | Nth of int
   | Subst of int list
   | Id
@@ -814,37 +818,37 @@ let apply_nth n args =
 let best_type_path p =
   if !Clflags.real_paths || !printing_env == Env.empty
   then Path(None, p)
-  else Short_paths.find_type (Env.short_paths !printing_env) p
+  else Shorter_paths.find_type !printing_env p
 
 let best_type_path_resolution p =
   if !Clflags.real_paths || !printing_env == Env.empty
   then Id
-  else Short_paths.find_type_resolution (Env.short_paths !printing_env) p
+  else Shorter_paths.find_type_resolution !printing_env p
 
 let best_type_path_simple p =
   if !Clflags.real_paths || !printing_env == Env.empty
   then p
-  else Short_paths.find_type_simple (Env.short_paths !printing_env) p
+  else Shorter_paths.find_type_simple !printing_env p
 
 let best_module_type_path p =
   if !Clflags.real_paths || !printing_env == Env.empty
   then p
-  else Short_paths.find_module_type (Env.short_paths !printing_env) p
+  else Shorter_paths.find_module_type !printing_env p
 
 let best_module_path p =
   if !Clflags.real_paths || !printing_env == Env.empty
   then p
-  else Short_paths.find_module (Env.short_paths !printing_env) p
+  else Shorter_paths.find_module !printing_env p
 
 let best_class_type_path p =
   if !Clflags.real_paths || !printing_env == Env.empty
   then None, p
-  else Short_paths.find_class_type (Env.short_paths !printing_env) p
+  else None, p (* TODO *)
 
 let best_class_type_path_simple p =
   if !Clflags.real_paths || !printing_env == Env.empty
   then p
-  else Short_paths.find_class_type_simple (Env.short_paths !printing_env) p
+  else p (* TODO *)
 
 (* Print a type expression *)
 
@@ -2436,7 +2440,7 @@ let cltype_declaration id ppf cl =
 
 let wrap_env fenv ftree arg =
   let env = !printing_env in
-  let env' = Env.update_short_paths (fenv env) in
+  let env' = fenv env in
   set_printing_env env';
   let tree = ftree arg in
   set_printing_env env;
@@ -2459,6 +2463,7 @@ let dummy =
     type_unboxed_default = false;
     type_uid = Uid.internal_not_actually_unique;
     type_unboxed_version = None;
+    type_discourse = Discourse_types.empty;
   }
 
 (** we hide items being defined from short-path to avoid shortening
@@ -2655,9 +2660,15 @@ and tree_of_sigitem ?abbrev = function
   | Sig_value(id, decl, _) ->
       tree_of_value_description id decl
   | Sig_type(id, decl, rs, _) ->
-      tree_of_type_declaration id decl rs
+      Shorter_paths.log ~title:"pt" "DBG PRINT TYPE %a\n%!" Logger.fmt (fun l -> Ident.print l id);
+      (* TODO this is not a satisfing fix to the environement issue *)
+      let tree = tree_of_type_declaration id decl rs in
+      Shorter_paths.restore_ignored_paths (Some id);
+      tree
   | Sig_typext(id, ext, es, _) ->
-      tree_of_extension_constructor id ext es
+      let tree = tree_of_extension_constructor id ext es in
+      Shorter_paths.restore_ignored_paths (Some id);
+      tree
   | Sig_module(id, _, md, rs, _) ->
       let abbrev =
         if List.exists (function
@@ -2667,9 +2678,14 @@ and tree_of_sigitem ?abbrev = function
           then Some (Abbrev.ellipsis ())
           else abbrev
       in
-      tree_of_module ?abbrev id md rs
+      let tree =
+      tree_of_module ?abbrev id md rs in
+      Shorter_paths.restore_ignored_paths (Some id);
+      tree
   | Sig_modtype(id, decl, _) ->
-      tree_of_modtype_declaration ?abbrev id decl
+      let tree = tree_of_modtype_declaration ?abbrev id decl in
+      Shorter_paths.restore_ignored_paths (Some id);
+      tree
   | Sig_class(id, decl, rs, _) ->
       tree_of_class_declaration id decl rs
   | Sig_class_type(id, decl, rs, _) ->
@@ -3468,6 +3484,3 @@ let type_declaration_for_merlin = type_declaration
 
 let type_declaration x y z : unit =
   type_declaration x y z ~print_non_value_inferred_jkind:false
-
-let () =
-  Env.shorten_module_path := shorten_module_path
