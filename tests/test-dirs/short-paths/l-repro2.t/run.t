@@ -22,14 +22,39 @@ Types
   types/repro2_types__Topic.cmi
   types/repro2_types__Topic_name.cmi
 
+  $ $MERLIN_TEST_OCAML_PATH/bin/ocamlobjinfo -quiet -discourse types/repro2_types.cmi
+  Discourse:
+  Topic: alias: Topic [Repro2_types__!.Topic] Topic [Repro2_types__!.Topic]
+  
+  Topic_name: alias: Topic_name [Repro2_types__!.Topic_name]
+    Topic_name [Repro2_types__!.Topic_name]
+  
+
+
+  $ $MERLIN_TEST_OCAML_PATH/bin/ocamlobjinfo -quiet -discourse types/repro2_types__Topic_name.cmi
+  Discourse:
+  t: Repro2_priv.Topic_name.t [Repro2_priv!.Topic_name.t]
+  of_topic:
+    t [t/277[1]]; option [option/12!]; Topic.t [Repro2_types__!.Topic.t]
+
+
 Main
-  $ $OCAMLC -c -short-paths -no-alias-deps -I priv -I types -o main/repro2_main.cmo -c -impl main/repro2_main.ml
+  $ $OCAMLC -c -short-paths -no-alias-deps -H priv -I types -o main/repro2_main.cmo -c -impl main/repro2_main.ml
 
   $ ls main/*.cmi
   main/repro2_main.cmi
 
+  $ $MERLIN_TEST_OCAML_PATH/bin/ocamlobjinfo -quiet -discourse main/repro2_main.cmi
+  Discourse:
+  Topic: alias: Topic [Repro2_types!.Topic] Topic [Repro2_types!.Topic]
+  
+  Topic_name: alias: Topic_name [Repro2_types!.Topic_name]
+    Topic_name [Repro2_types!.Topic_name]
+  
+
+
 Usage
-  $ $OCAMLC -c -short-paths -no-alias-deps -I priv -I types -I main -I usage usage/usage.cmo -c -impl usage/usage.ml
+  $ $OCAMLC -c -short-paths -no-alias-deps -H priv -I types -I main -I usage usage/usage.cmo -c -impl usage/usage.ml
 
   $ ls usage/*.cmi
   usage/usage.cmi
@@ -45,6 +70,6 @@ Usage
   > EOF
 
 FIXME: We expect Repro2_main.Topic.t
-  $ $MERLIN single type-enclosing -log-file log -log-section discourse,short-paths -position 1:40 -index 0 \
+  $ $MERLIN single type-enclosing -log-file log -log-section discourse-recap,discourse-verbose -position 1:40 -index 0 \
   > -filename usage/usage.ml <usage/usage.ml | jq '.value[0].type'
   "Repro2_main.Topic.t -> Repro2_main.Topic_name.t option"
