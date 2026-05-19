@@ -3563,7 +3563,8 @@ and type_structure ?(toplevel = None) ?(keep_warnings = false) funct_body anchor
                 Some (lid, (m, path))
       in
       List.map (function
-        | Sig_module (id, pres, decl, rec_status, visibility) ->
+        | Sig_module (id, pres, decl, rec_status, visibility)
+          when Option.is_none decl.md_discourse_alias ->
           let md_discourse_alias = update_alias id in
           let decl = { decl with md_discourse_alias } in
           Sig_module (id, pres, decl, rec_status, visibility)
