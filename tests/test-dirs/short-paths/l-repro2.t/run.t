@@ -1,15 +1,14 @@
 
 Priv
-  $ $OCAMLC -c -short-paths -no-alias-deps -o priv/repro2_priv__.cmo -c -impl priv/repro2_priv__.ml-gen 2>/dev/null
-  $ $OCAMLC -c -short-paths -no-alias-deps -I priv -open Repro2_priv__ -o priv/repro2_priv.cmo -c -impl priv/repro2_priv.ml
-  $ $OCAMLC -c -short-paths -no-alias-deps -I priv -open Repro2_priv__ -o priv/repro2_priv__Topic.cmi -c -intf priv/topic.mli 
-  $ $OCAMLC -c -short-paths -no-alias-deps -I priv -open Repro2_priv__ -o priv/repro2_priv__Topic_name.cmi -c -intf priv/topic_name.mli 
+  $ $OCAMLC -c -short-paths -no-alias-deps -I priv -o priv/topic.cmi -c -intf priv/topic.mli 
+  $ $OCAMLC -c -short-paths -no-alias-deps -I priv -o priv/topic_name.cmi -c -intf priv/topic_name.mli 
+  $ $OCAMLC -c -short-paths -no-alias-deps -I priv -o priv/repro2_priv.cmo -c -impl priv/repro2_priv.ml
+
 
   $ ls priv/*.cmi
   priv/repro2_priv.cmi
-  priv/repro2_priv__.cmi
-  priv/repro2_priv__Topic.cmi
-  priv/repro2_priv__Topic_name.cmi
+  priv/topic.cmi
+  priv/topic_name.cmi
 
 Types
   $ $OCAMLC -c -short-paths -no-alias-deps -o types/repro2_types__.cmo -c -impl types/repro2_types__.ml-gen 2>/dev/null
@@ -30,25 +29,22 @@ Main
   main/repro2_main.cmi
 
 Usage
-  $ $OCAMLC -c -short-paths -no-alias-deps -o usage/repro2_standalone__.cmo -c -impl usage/repro2_standalone__.ml-gen 2>/dev/null
-  $ $OCAMLC -c -short-paths -no-alias-deps -I priv -I types -I main -I usage -open Repro2_standalone__ -o usage/repro2_standalone.cmo -c -impl usage/repro2_standalone.ml
-  $ $OCAMLC -c -short-paths -no-alias-deps -I priv -I types -I main -I usage -open Repro2_standalone__ -o usage/repro2_standalone__Usage.cmo -c -impl usage/usage.ml
+  $ $OCAMLC -c -short-paths -no-alias-deps -I priv -I types -I main -I usage usage/usage.cmo -c -impl usage/usage.ml
 
   $ ls usage/*.cmi
-  usage/repro2_standalone.cmi
-  usage/repro2_standalone__.cmi
-  usage/repro2_standalone__Usage.cmi
+  usage/usage.cmi
 
 
   $ cat >.merlin <<'EOF'
   > FLG -short-paths -nostdlib
   > B .
-  > B priv
+  > BH priv
   > B types
   > B main
   > B usage
   > EOF
 
-  $ $MERLIN single type-enclosing -log-file log -position 1:40 -index 0 -open Repro2_standalone__ \
+FIXME: We expect Repro2_main.Topic.t
+  $ $MERLIN single type-enclosing -log-file log -log-section discourse,short-paths -position 1:40 -index 0 \
   > -filename usage/usage.ml <usage/usage.ml | jq '.value[0].type'
   "Repro2_main.Topic.t -> Repro2_main.Topic_name.t option"
