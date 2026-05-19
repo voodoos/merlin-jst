@@ -493,11 +493,6 @@ module D = struct
        substituting the m for n in p is also in D.
   *)
 
-  (* TODO: check if that is necessary
-     This might not be necessary ~~if~~ now that we have a clearer two-step process ?
-     Currently the handling of aliases can create loops. *)
-  let already_used : (Path.t, unit) Hashtbl.t = Hashtbl.create 256
-
   (* TODO: this is not really a chain, just increasingly large jumps. This
      reduces the number of combinations when unrolling substitutions but we might
      need the missing internal aliases. *)
@@ -540,13 +535,10 @@ module D = struct
             | Some lids -> Some (Lid_set.add alias_lid.txt lids))
           substs
       in
-      if Hashtbl.mem already_used alias_path then ({ paths; substs }, u_next)
-      else begin
-        Hashtbl.add already_used alias_path ();
-        (* TODO: check with Ulysse what rule this is *)
-        let u_next = U.use_module env alias_lid alias_path u_next in
-        ({ paths; substs }, u_next)
-      end
+      (* TODO: This is an unwritten rule (yet): If a module in U is an alias
+         then this alias is also in U *)
+      let u_next = U.use_module env alias_lid alias_path u_next in
+      ({ paths; substs }, u_next)
     with Not_found -> ({ paths; substs }, u_next)
 
   let d3_rule env lid path paths substs sig_ =
@@ -726,7 +718,6 @@ module D = struct
     with Not_found | Env.Error (Lookup_error _) -> (d, u_next)
 
   let of_U u =
-    Hashtbl.reset already_used;
     log_recap ~title:"U" "U at start of D.of_U:\n%a" Logger.fmt
       (Fun.flip U.pp_u u);
     let is_empty u = Lid_map.is_empty u.U.u_paths in
