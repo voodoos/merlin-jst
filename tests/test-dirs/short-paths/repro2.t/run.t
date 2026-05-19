@@ -115,14 +115,33 @@ expected `Repro2_main.Topic.t -> Repro2_main.Topic_name.t option`.
   # discourse-recap - next_U
   next_U (non-empty, looping):
   { u_paths =
-    [Repro2_main.Topic_name ->
-       [{item = (module, Repro2_types__Topic_name!); env = with env}]];
+    [Topic_name ->
+       [{item = (module, Repro2_types!.Topic_name); env = with env}];
+    Repro2_main.Topic_name ->
+      [{item = (module, Repro2_types__Topic_name!); env = with env}]];
+    substs =
+    [] }
+  # discourse-recap - next_U
+  next_U (non-empty, looping):
+  { u_paths =
+    [Topic_name ->
+       [{item = (module, Repro2_types__Topic_name!); env = with env};
+        {item = (module, Repro2_types__!.Topic_name); env = with env}]];
+    substs =
+    [] }
+  # discourse-recap - next_U
+  next_U (non-empty, looping):
+  { u_paths =
+    [Repro2_types__Topic_name ->
+       [{item = (module, Repro2_types__Topic_name!); env = with env}];
+    Topic_name ->
+      [{item = (module, Repro2_types__Topic_name!); env = with env}]];
     substs =
     [] }
   # discourse-recap - D
   Final D:
   Discourse {
-    size = 97;
+    size = 109;
     paths =
     unit [unit/7!];
     t [t/279[1]];
@@ -164,8 +183,15 @@ expected `Repro2_main.Topic.t -> Repro2_main.Topic_name.t option`.
     char [char/2!];
     bytes [bytes/3!];
     bool [bool/6!];
-    Topic_name [Repro2_types!.Topic_name];
+    Topic_name
+      [Repro2_types__Topic_name!; Repro2_types!.Topic_name;
+       Repro2_types__!.Topic_name];
+    Topic_name.t [Repro2_types__Topic_name!.t];
+    Topic_name.of_topic [Repro2_types__Topic_name!.of_topic];
     Topic.t [Repro2_types__!.Topic.t];
+    Repro2_types__Topic_name [Repro2_types__Topic_name!];
+    Repro2_types__Topic_name.t [Repro2_types__Topic_name!.t];
+    Repro2_types__Topic_name.of_topic [Repro2_types__Topic_name!.of_topic];
     Repro2_main [Repro2_main!];
     Repro2_main.Topic_name [Repro2_types__Topic_name!; Repro2_main!.Topic_name];
     Repro2_main.Topic_name.t [Repro2_types__Topic_name!.t];
@@ -174,9 +200,12 @@ expected `Repro2_main.Topic.t -> Repro2_main.Topic_name.t option`.
     Repro2_main.Topic [Repro2_main!.Topic];
     substs =
     [Repro2_types__Topic! -> [Repro2_main.Topic];
-    Repro2_types__Topic_name! -> [Repro2_main.Topic_name];
+    Repro2_types__Topic_name! -> [Topic_name; Repro2_main.Topic_name];
+    Repro2_main!.Topic_name -> [Topic_name];
+    Repro2_types!.Topic_name -> [Topic_name];
     Repro2_types__!.Topic -> [Repro2_main.Topic];
-    Repro2_types__!.Topic_name -> [Repro2_main.Topic_name]]
+    Repro2_types__!.Topic_name ->
+      [Repro2_types__Topic_name; Repro2_main.Topic_name]]
     }
   # discourse-recap - U
   U at start of D.of_U:
@@ -184,9 +213,12 @@ expected `Repro2_main.Topic.t -> Repro2_main.Topic_name.t option`.
     [];
     substs =
     [Repro2_types__Topic! -> [Repro2_main.Topic];
-    Repro2_types__Topic_name! -> [Repro2_main.Topic_name];
+    Repro2_types__Topic_name! -> [Topic_name; Repro2_main.Topic_name];
+    Repro2_main!.Topic_name -> [Topic_name];
+    Repro2_types!.Topic_name -> [Topic_name];
     Repro2_types__!.Topic -> [Repro2_main.Topic];
-    Repro2_types__!.Topic_name -> [Repro2_main.Topic_name]] }
+    Repro2_types__!.Topic_name ->
+      [Repro2_types__Topic_name; Repro2_main.Topic_name]] }
   # discourse-recap - D
   Final D:
   Discourse {
@@ -195,9 +227,12 @@ expected `Repro2_main.Topic.t -> Repro2_main.Topic_name.t option`.
     ;
     substs =
     [Repro2_types__Topic! -> [Repro2_main.Topic];
-    Repro2_types__Topic_name! -> [Repro2_main.Topic_name];
+    Repro2_types__Topic_name! -> [Topic_name; Repro2_main.Topic_name];
+    Repro2_main!.Topic_name -> [Topic_name];
+    Repro2_types!.Topic_name -> [Topic_name];
     Repro2_types__!.Topic -> [Repro2_main.Topic];
-    Repro2_types__!.Topic_name -> [Repro2_main.Topic_name]]
+    Repro2_types__!.Topic_name ->
+      [Repro2_types__Topic_name; Repro2_main.Topic_name]]
     }
   # discourse-recap - U
   U at start of D.of_U:
@@ -205,9 +240,12 @@ expected `Repro2_main.Topic.t -> Repro2_main.Topic_name.t option`.
     [];
     substs =
     [Repro2_types__Topic! -> [Repro2_main.Topic];
-    Repro2_types__Topic_name! -> [Repro2_main.Topic_name];
+    Repro2_types__Topic_name! -> [Topic_name; Repro2_main.Topic_name];
+    Repro2_main!.Topic_name -> [Topic_name];
+    Repro2_types!.Topic_name -> [Topic_name];
     Repro2_types__!.Topic -> [Repro2_main.Topic];
-    Repro2_types__!.Topic_name -> [Repro2_main.Topic_name]] }
+    Repro2_types__!.Topic_name ->
+      [Repro2_types__Topic_name; Repro2_main.Topic_name]] }
   # discourse-recap - D
   Final D:
   Discourse {
@@ -216,8 +254,11 @@ expected `Repro2_main.Topic.t -> Repro2_main.Topic_name.t option`.
     ;
     substs =
     [Repro2_types__Topic! -> [Repro2_main.Topic];
-    Repro2_types__Topic_name! -> [Repro2_main.Topic_name];
+    Repro2_types__Topic_name! -> [Topic_name; Repro2_main.Topic_name];
+    Repro2_main!.Topic_name -> [Topic_name];
+    Repro2_types!.Topic_name -> [Topic_name];
     Repro2_types__!.Topic -> [Repro2_main.Topic];
-    Repro2_types__!.Topic_name -> [Repro2_main.Topic_name]]
+    Repro2_types__!.Topic_name ->
+      [Repro2_types__Topic_name; Repro2_main.Topic_name]]
     }
   "Repro2_main.Topic.t -> Repro2_main.Topic_name.t option"

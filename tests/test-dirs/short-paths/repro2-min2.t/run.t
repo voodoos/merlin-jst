@@ -73,13 +73,21 @@ FIXME: Expected: "M.A.t -> int".
   # discourse-recap - next_U
   next_U (non-empty, looping):
   { u_paths =
-    [M.B -> [{item = (module, Priv__b!); env = with env}]];
+    [B -> [{item = (module, Layer!.B); env = with env}];
+    M.B -> [{item = (module, Priv__b!); env = with env}]];
+    substs =
+    [] }
+  # discourse-recap - next_U
+  next_U (non-empty, looping):
+  { u_paths =
+    [B -> [{item = (module, Priv__b!); env = with env}];
+    Priv__b -> [{item = (module, Priv__b!); env = with env}]];
     substs =
     [] }
   # discourse-recap - D
   Final D:
   Discourse {
-    size = 91;
+    size = 98;
     paths =
     unit [unit/7!];
     string [string/19!];
@@ -119,15 +127,20 @@ FIXME: Expected: "M.A.t -> int".
     char [char/2!];
     bytes [bytes/3!];
     bool [bool/6!];
+    Priv__b [Priv__b!];
+    Priv__b.f [Priv__b!.f];
     Priv__a.t [Priv__a!.t];
     M [M!];
     M.B [Priv__b!; M!.B];
     M.B.f [Priv__b!.f; M!.B.f];
     M.A [M!.A];
-    B [Layer!.B];
+    B [Priv__b!; Layer!.B];
+    B.f [Priv__b!.f];
     substs =
     [Priv__a! -> [M.A];
-    Priv__b! -> [M.B]]
+    Priv__b! -> [M.B];
+    Layer!.B -> [Priv__b];
+    M!.B -> [B]]
     }
   # discourse-recap - U
   U at start of D.of_U:
@@ -135,7 +148,9 @@ FIXME: Expected: "M.A.t -> int".
     [];
     substs =
     [Priv__a! -> [M.A];
-    Priv__b! -> [M.B]] }
+    Priv__b! -> [M.B];
+    Layer!.B -> [Priv__b];
+    M!.B -> [B]] }
   # discourse-recap - D
   Final D:
   Discourse {
@@ -144,6 +159,8 @@ FIXME: Expected: "M.A.t -> int".
     ;
     substs =
     [Priv__a! -> [M.A];
-    Priv__b! -> [M.B]]
+    Priv__b! -> [M.B];
+    Layer!.B -> [Priv__b];
+    M!.B -> [B]]
     }
   "M.A.t -> int"
