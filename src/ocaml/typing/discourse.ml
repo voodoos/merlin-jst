@@ -498,6 +498,9 @@ module D = struct
      Currently the handling of aliases can create loops. *)
   let already_used : (Path.t, unit) Hashtbl.t = Hashtbl.create 256
 
+  (* TODO: this is not really a chain, just increasingly large jumps. This
+     reduces the number of combinations when unrolling substitutions but we might
+     need the missing internal aliases. *)
   let follow_aliases_adding_subst log_detail env substs path lid =
     let add_to_substs substs path lid =
       log ~title:"D12" "D12: subst %a -> %a (%s)" Logger.fmt
@@ -512,7 +515,7 @@ module D = struct
     in
     let rec loop substs path =
       match path with
-      | Path.Pident id when Ident.is_global id -> substs
+      | Path.Pident id when Ident.is_global id -> add_to_substs substs path lid
       | _ -> (
         match Env.find_module_lazy path env with
         | { md_type = Mty_alias path1 } ->
