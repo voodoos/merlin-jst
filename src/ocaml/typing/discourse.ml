@@ -522,13 +522,13 @@ module D = struct
     in
     loop substs path
 
-  let special_rule_for_aliases env { paths; substs } u_next path alias_lid =
+  let special_rule_for_aliases env { paths; substs } u_next path alias_lid
+      alias_path =
     try
-      let path', _ = Env.find_module_by_name_lazy alias_lid.Location.txt env in
       let substs =
         log ~title:"D12" "D12: subst %a -> %a (alias at %a)" Logger.fmt
           (Fun.flip Path.print path) Logger.fmt
-          (Fun.flip Pprintast.longident alias_lid.txt)
+          (Fun.flip Pprintast.longident alias_lid.Location.txt)
           Logger.fmt
           (Fun.flip Location.print_loc alias_lid.loc);
         Path.Map.update path
@@ -537,11 +537,11 @@ module D = struct
             | Some lids -> Some (Lid_set.add alias_lid.txt lids))
           substs
       in
-      if Hashtbl.mem already_used path' then ({ paths; substs }, u_next)
+      if Hashtbl.mem already_used alias_path then ({ paths; substs }, u_next)
       else begin
-        Hashtbl.add already_used path' ();
+        Hashtbl.add already_used alias_path ();
         (* TODO: check with Ulysse what rule this is *)
-        let u_next = U.use_module env alias_lid path' u_next in
+        let u_next = U.use_module env alias_lid alias_path u_next in
         ({ paths; substs }, u_next)
       end
     with Not_found -> ({ paths; substs }, u_next)
@@ -595,8 +595,9 @@ module D = struct
       let { paths; substs }, u_next =
         match md.md_discourse_alias with
         | None -> ({ paths; substs }, u_next)
-        | Some (alias_lid, _) ->
+        | Some (alias_lid, (_Module, alias_path)) ->
           special_rule_for_aliases env { paths; substs } u_next path alias_lid
+            alias_path
       in
 
       (* D5. If a module path is in U and its module description was written then
