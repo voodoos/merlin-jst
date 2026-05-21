@@ -16,21 +16,23 @@ let test_subst_1 =
         |> Discourse_types.add wm_lid (Module, wm_path)
       in
       let substs =
-        let path_subst_wnc = Path.(Pdot (Pdot (Pident w, "N"), "C")) in
+        let path_subst_wnc =
+          Path.(Pdot (Pdot (Pident w, "N"), "C")) |> Untypeast.lident_of_path
+        in
         let lid_subst_wn = Ocaml_parsing.Longident.(Ldot (Lident "W", "N")) in
         let path_subst_ab =
           let a = Ident.create_local "A" in
-          Path.(Pdot (Pident a, "B"))
+          Path.(Pdot (Pident a, "B")) |> Untypeast.lident_of_path
         in
         let lid_subst_n = Ocaml_parsing.Longident.Lident "N" in
         let path_subst_nc =
           let n = Ident.create_local "N" in
-          Path.(Pdot (Pident n, "C"))
+          Path.(Pdot (Pident n, "C")) |> Untypeast.lident_of_path
         in
         let lid_subst_m = Ocaml_parsing.Longident.Lident "M" in
-        Path.Map.singleton path_subst_ab (Lid_set.singleton lid_subst_n)
-        |> Path.Map.add path_subst_nc (Lid_set.singleton lid_subst_m)
-        |> Path.Map.add path_subst_wnc (Lid_set.singleton lid_subst_wn)
+        Lid_map.singleton path_subst_ab (Lid_set.singleton lid_subst_n)
+        |> Lid_map.add path_subst_nc (Lid_set.singleton lid_subst_m)
+        |> Lid_map.add path_subst_wnc (Lid_set.singleton lid_subst_wn)
       in
       let result = Shorter_paths.apply_substitutions_fixpoint paths substs in
       let expected =

@@ -62,15 +62,15 @@ let pp_d fmt d =
       (pp_print_list ~pp_sep Pprintast.longident)
       (Lid_set.elements set)
   in
-  let pp_substs_binding fmt (path, lids) =
-    fprintf fmt "@[<2>%a ->@ %a@]" Path.print path pp_lid_set lids
+  let pp_substs_binding fmt (lid, lids) =
+    fprintf fmt "@[<2>%a ->@ %a@]" Pprintast.longident lid pp_lid_set lids
   in
   let pp_substs fmt map =
-    if Path.Map.is_empty map then fprintf fmt "[]"
+    if Lid_map.is_empty map then fprintf fmt "[]"
     else
       fprintf fmt "@[<v>[%a]@]"
         (pp_print_list ~pp_sep pp_substs_binding)
-        (Path.Map.bindings map)
+        (Lid_map.bindings map)
   in
   fprintf fmt
     "@[<v 2>Discourse {@;size = %i;@;paths =@ %a;@;substs =@ %a@;<-2>}@]"
@@ -133,7 +133,7 @@ module U = struct
 
   type u =
     { u_paths : ItemSet.t Lid_map.t;
-      substs : Lid_set.t Path.Map.t;
+      substs : Lid_set.t Lid_map.t;
       discourse : Lid_trie.t
     }
 
@@ -171,13 +171,13 @@ module U = struct
         (pp_print_list ~pp_sep Pprintast.longident)
         (Lid_set.elements set)
     in
-    let pp_substs_binding fmt (path, lids) =
-      fprintf fmt "@[<2>%a ->@ %a@]" Path.print path pp_lid_set lids
+    let pp_substs_binding fmt (lid, lids) =
+      fprintf fmt "@[<2>%a ->@ %a@]" Pprintast.longident lid pp_lid_set lids
     in
     let pp_substs fmt map =
       fprintf fmt "@[<v>[%a]@]"
         (pp_print_list ~pp_sep pp_substs_binding)
-        (Path.Map.bindings map)
+        (Lid_map.bindings map)
     in
     fprintf fmt "@[<v 2>{ u_paths =@ %a;@ substs =@ %a }@]" pp_u_paths u.u_paths
       pp_substs u.substs
@@ -194,7 +194,7 @@ module U = struct
     { u with u_paths }
 
   let empty_u : u =
-    { u_paths = Lid_map.empty; substs = Path.Map.empty; discourse = empty }
+    { u_paths = Lid_map.empty; substs = Lid_map.empty; discourse = empty }
   let g = Local_store.s_ref empty_u
 
   (** We call U the set of all paths used directly in a file:
@@ -248,18 +248,22 @@ module U = struct
           paths acc)
       acc seq
 
-  let add_subst path lid =
+  let add_subst substs path lid =
     log ~title:"subst" "subst: %a -> %a (open/alias defined in file)" Logger.fmt
       (Fun.flip Path.print path) Logger.fmt
       (Fun.flip Pprintast.longident lid);
     let substs =
-      Path.Map.update path
+      Lid_map.update
+        (Untypeast.lident_of_path path)
         (function
           | None -> Some (Lid_set.singleton lid)
           | Some lids -> Some (Lid_set.add lid lids))
-        !g.substs
+        substs
     in
-    g := { !g with substs }
+    substs
+
+  let add_subst_g path lid =
+    g := { !g with substs = add_subst !g.substs path lid }
 
   (** {1 Rule U2: All paths for definitions in the current file are in U} *)
 
@@ -321,7 +325,7 @@ module U = struct
     define ~from Module ?root_path ?root_lid id;
     let root_lid, root_path = lid_and_path_of_ident ?root_path ?root_lid id in
     match decl.md_type with
-    | Mty_ident path | Mty_alias path -> add_subst path root_lid
+    | Mty_ident path | Mty_alias path -> add_subst_g path root_lid
     | Mty_signature module_type ->
       define_signature ~from ~root_path ~root_lid module_type
     | _ -> ()
@@ -354,7 +358,7 @@ module U = struct
           log ~title:"U3" "U3: module %a brought in scope by open" Logger.fmt
             (Fun.flip Ident.print id);
           let lid, path = lid_and_path_of_ident ~root_path id in
-          add_subst path lid;
+          add_subst_g path lid;
           define ~from:`Open Module ~root_path id
           (* TODO Adding to U here fixes a few issues but we would prefer not to
              do it. *)
@@ -505,11 +509,7 @@ module D = struct
         (Fun.flip Path.print path) Logger.fmt
         (Fun.flip Pprintast.longident lid)
         log_detail;
-      Path.Map.update path
-        (function
-          | None -> Some (Lid_set.singleton lid)
-          | Some lids -> Some (Lid_set.add lid lids))
-        substs
+      U.add_subst substs path lid
     in
     let rec loop substs path =
       match path with
@@ -532,11 +532,7 @@ module D = struct
           (Fun.flip Pprintast.longident alias_lid.Location.txt)
           Logger.fmt
           (Fun.flip Location.print_loc alias_lid.loc);
-        Path.Map.update path
-          (function
-            | None -> Some (Lid_set.singleton alias_lid.txt)
-            | Some lids -> Some (Lid_set.add alias_lid.txt lids))
-          substs
+        U.add_subst substs path alias_lid.txt
       in
       (* TODO: This is an unwritten rule (yet): If a module in U is an alias
          then this alias is also in U *)
@@ -742,7 +738,12 @@ module D = struct
              (d, U.empty_u)
       in
       let d =
-        { d with substs = Path.Map.union_merge Lid_set.union d.substs u.substs }
+        { d with
+          substs =
+            Lid_map.union
+              (fun _ a b -> Some (Lid_set.union a b))
+              d.substs u.substs
+        }
       in
       if is_empty u_next then d
       else (
@@ -753,7 +754,7 @@ module D = struct
     in
     let d =
       add_u_to_d
-        { paths = u.U.discourse; substs = Path.Map.empty }
+        { paths = u.U.discourse; substs = Lid_map.empty }
         u Lid_map.empty
     in
     log_recap ~title:"D" "Final D:\n%a" Logger.fmt (Fun.flip pp_d d);

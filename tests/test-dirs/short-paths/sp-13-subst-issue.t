@@ -84,8 +84,8 @@ This mocks the Async --include--> Async_kernel --exports--> Deferred
     Let_syntax.return ->
       [{item = (value, Async!.Let_syntax.return); env = with env}]];
     substs =
-    [Async!.Deferred -> [Deferred];
-    Async!.Let_syntax -> [Let_syntax]] }
+    [Async.Deferred -> [Deferred];
+    Async.Let_syntax -> [Let_syntax]] }
   # discourse-recap - next_U
   next_U (non-empty, looping):
   { u_paths =
@@ -172,14 +172,14 @@ This mocks the Async --include--> Async_kernel --exports--> Deferred
     Async.Let_syntax [Async!.Let_syntax];
     Async.Deferred [Async!.Deferred];
     substs =
-    [Async_kernel__Deferred! -> [Async.Deferred; Async_kernel.Deferred];
-    Async!.Deferred -> [Deferred];
-    Async!.Let_syntax -> [Let_syntax; Async_kernel.Let_syntax];
-    Async_kernel!.Let_syntax -> [Deferred.Let_syntax.Let_syntax];
-    Async_kernel__!.Deferred -> [Async.Deferred];
-    Async_kernel__Deferred!.Let_syntax.Let_syntax ->
+    [Async_kernel__Deferred -> [Async.Deferred; Async_kernel.Deferred];
+    Async.Deferred -> [Deferred];
+    Async.Let_syntax -> [Let_syntax; Async_kernel.Let_syntax];
+    Async_kernel.Let_syntax -> [Deferred.Let_syntax.Let_syntax];
+    Async_kernel__.Deferred -> [Async.Deferred];
+    Async_kernel__Deferred.Let_syntax.Let_syntax ->
       [Let_syntax; Async.Let_syntax; Async_kernel.Let_syntax];
-    Async_kernel!.Deferred.Let_syntax.Let_syntax ->
+    Async_kernel.Deferred.Let_syntax.Let_syntax ->
       [Let_syntax; Async.Let_syntax]]
     }
   # discourse-recap - U
@@ -187,14 +187,14 @@ This mocks the Async --include--> Async_kernel --exports--> Deferred
   { u_paths =
     [];
     substs =
-    [Async_kernel__Deferred! -> [Async.Deferred; Async_kernel.Deferred];
-    Async!.Deferred -> [Deferred];
-    Async!.Let_syntax -> [Let_syntax; Async_kernel.Let_syntax];
-    Async_kernel!.Let_syntax -> [Deferred.Let_syntax.Let_syntax];
-    Async_kernel__!.Deferred -> [Async.Deferred];
-    Async_kernel__Deferred!.Let_syntax.Let_syntax ->
+    [Async_kernel__Deferred -> [Async.Deferred; Async_kernel.Deferred];
+    Async.Deferred -> [Deferred];
+    Async.Let_syntax -> [Let_syntax; Async_kernel.Let_syntax];
+    Async_kernel.Let_syntax -> [Deferred.Let_syntax.Let_syntax];
+    Async_kernel__.Deferred -> [Async.Deferred];
+    Async_kernel__Deferred.Let_syntax.Let_syntax ->
       [Let_syntax; Async.Let_syntax; Async_kernel.Let_syntax];
-    Async_kernel!.Deferred.Let_syntax.Let_syntax ->
+    Async_kernel.Deferred.Let_syntax.Let_syntax ->
       [Let_syntax; Async.Let_syntax]] }
   # discourse-recap - D
   Final D:
@@ -203,14 +203,14 @@ This mocks the Async --include--> Async_kernel --exports--> Deferred
     paths =
     ;
     substs =
-    [Async_kernel__Deferred! -> [Async.Deferred; Async_kernel.Deferred];
-    Async!.Deferred -> [Deferred];
-    Async!.Let_syntax -> [Let_syntax; Async_kernel.Let_syntax];
-    Async_kernel!.Let_syntax -> [Deferred.Let_syntax.Let_syntax];
-    Async_kernel__!.Deferred -> [Async.Deferred];
-    Async_kernel__Deferred!.Let_syntax.Let_syntax ->
+    [Async_kernel__Deferred -> [Async.Deferred; Async_kernel.Deferred];
+    Async.Deferred -> [Deferred];
+    Async.Let_syntax -> [Let_syntax; Async_kernel.Let_syntax];
+    Async_kernel.Let_syntax -> [Deferred.Let_syntax.Let_syntax];
+    Async_kernel__.Deferred -> [Async.Deferred];
+    Async_kernel__Deferred.Let_syntax.Let_syntax ->
       [Let_syntax; Async.Let_syntax; Async_kernel.Let_syntax];
-    Async_kernel!.Deferred.Let_syntax.Let_syntax ->
+    Async_kernel.Deferred.Let_syntax.Let_syntax ->
       [Let_syntax; Async.Let_syntax]]
     }
   {
@@ -245,8 +245,8 @@ Dump the discourse so regressions show up as a diff in this test:
     Let_syntax.return ->
       [{item = (value, Async!.Let_syntax.return); env = with env}]];
     substs =
-    [Async!.Deferred -> [Deferred];
-    Async!.Let_syntax -> [Let_syntax]] }
+    [Async.Deferred -> [Deferred];
+    Async.Let_syntax -> [Let_syntax]] }
   # discourse-recap - next_U
   next_U (non-empty, looping):
   { u_paths =
@@ -333,14 +333,14 @@ Dump the discourse so regressions show up as a diff in this test:
     Async.Let_syntax [Async!.Let_syntax];
     Async.Deferred [Async!.Deferred];
     substs =
-    [Async_kernel__Deferred! -> [Async.Deferred; Async_kernel.Deferred];
-    Async!.Deferred -> [Deferred];
-    Async!.Let_syntax -> [Let_syntax; Async_kernel.Let_syntax];
-    Async_kernel!.Let_syntax -> [Deferred.Let_syntax.Let_syntax];
-    Async_kernel__!.Deferred -> [Async.Deferred];
-    Async_kernel__Deferred!.Let_syntax.Let_syntax ->
+    [Async_kernel__Deferred -> [Async.Deferred; Async_kernel.Deferred];
+    Async.Deferred -> [Deferred];
+    Async.Let_syntax -> [Let_syntax; Async_kernel.Let_syntax];
+    Async_kernel.Let_syntax -> [Deferred.Let_syntax.Let_syntax];
+    Async_kernel__.Deferred -> [Async.Deferred];
+    Async_kernel__Deferred.Let_syntax.Let_syntax ->
       [Let_syntax; Async.Let_syntax; Async_kernel.Let_syntax];
-    Async_kernel!.Deferred.Let_syntax.Let_syntax ->
+    Async_kernel.Deferred.Let_syntax.Let_syntax ->
       [Let_syntax; Async.Let_syntax]]
     }
   # discourse-recap - U
@@ -348,14 +348,14 @@ Dump the discourse so regressions show up as a diff in this test:
   { u_paths =
     [];
     substs =
-    [Async_kernel__Deferred! -> [Async.Deferred; Async_kernel.Deferred];
-    Async!.Deferred -> [Deferred];
-    Async!.Let_syntax -> [Let_syntax; Async_kernel.Let_syntax];
-    Async_kernel!.Let_syntax -> [Deferred.Let_syntax.Let_syntax];
-    Async_kernel__!.Deferred -> [Async.Deferred];
-    Async_kernel__Deferred!.Let_syntax.Let_syntax ->
+    [Async_kernel__Deferred -> [Async.Deferred; Async_kernel.Deferred];
+    Async.Deferred -> [Deferred];
+    Async.Let_syntax -> [Let_syntax; Async_kernel.Let_syntax];
+    Async_kernel.Let_syntax -> [Deferred.Let_syntax.Let_syntax];
+    Async_kernel__.Deferred -> [Async.Deferred];
+    Async_kernel__Deferred.Let_syntax.Let_syntax ->
       [Let_syntax; Async.Let_syntax; Async_kernel.Let_syntax];
-    Async_kernel!.Deferred.Let_syntax.Let_syntax ->
+    Async_kernel.Deferred.Let_syntax.Let_syntax ->
       [Let_syntax; Async.Let_syntax]] }
   # discourse-recap - D
   Final D:
@@ -364,13 +364,13 @@ Dump the discourse so regressions show up as a diff in this test:
     paths =
     ;
     substs =
-    [Async_kernel__Deferred! -> [Async.Deferred; Async_kernel.Deferred];
-    Async!.Deferred -> [Deferred];
-    Async!.Let_syntax -> [Let_syntax; Async_kernel.Let_syntax];
-    Async_kernel!.Let_syntax -> [Deferred.Let_syntax.Let_syntax];
-    Async_kernel__!.Deferred -> [Async.Deferred];
-    Async_kernel__Deferred!.Let_syntax.Let_syntax ->
+    [Async_kernel__Deferred -> [Async.Deferred; Async_kernel.Deferred];
+    Async.Deferred -> [Deferred];
+    Async.Let_syntax -> [Let_syntax; Async_kernel.Let_syntax];
+    Async_kernel.Let_syntax -> [Deferred.Let_syntax.Let_syntax];
+    Async_kernel__.Deferred -> [Async.Deferred];
+    Async_kernel__Deferred.Let_syntax.Let_syntax ->
       [Let_syntax; Async.Let_syntax; Async_kernel.Let_syntax];
-    Async_kernel!.Deferred.Let_syntax.Let_syntax ->
+    Async_kernel.Deferred.Let_syntax.Let_syntax ->
       [Let_syntax; Async.Let_syntax]]
     }

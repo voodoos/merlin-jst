@@ -119,6 +119,7 @@ module Uid = Shape.Uid
 module Priority_queue = Lid_path_set
 module Lid_trie = Discourse_types.Lid_trie
 module Lid_set = Discourse_types.Lid_set
+module Lid_map = Discourse_types.Lid_map
 module String_map = Discourse_types.String_map
 
 (* To shorten paths we will build a table that maps "canonical paths" - i.e. a
@@ -171,28 +172,22 @@ let rec apply_one_substitution ~target ~replacements
   match Lid_trie.reach t target with
   | Some (Trie (paths, children)) ->
     let new_lids =
-      List.fold_left
-        (fun acc lid ->
+      Lid_set.fold
+        (fun lid acc ->
           Lid_trie.union acc @@ Lid_trie.trie_of_lid ~children lid paths)
-        Lid_trie.empty replacements
+        replacements Lid_trie.empty
     in
     Lid_trie.union new_lids @@ continue ()
   | None -> continue ()
 
 let apply_substitutions substs t =
-  List.fold_left
-    (fun acc (target, replacements) ->
+  Lid_map.fold
+    (fun target replacements acc ->
       let r = apply_one_substitution t ~target ~replacements in
       Lid_trie.union acc r)
-    Lid_trie.empty substs
+    substs Lid_trie.empty
 
 let apply_substitutions_fixpoint t substs =
-  let substs =
-    Path.Map.bindings substs
-    |> List.map (fun (target, replacements) ->
-           (* TODO These should be lids and tries from the beginning *)
-           (Untypeast.lident_of_path target, Lid_set.elements replacements))
-  in
   let rec aux ~fuel acc t =
     let new_lids = apply_substitutions substs t in
     if Lid_trie.is_empty new_lids then acc

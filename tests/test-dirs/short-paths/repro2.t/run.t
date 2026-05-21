@@ -199,12 +199,12 @@ expected `Repro2_main.Topic.t -> Repro2_main.Topic_name.t option`.
       [Repro2_types__Topic_name!.of_topic; Repro2_main!.Topic_name.of_topic];
     Repro2_main.Topic [Repro2_main!.Topic];
     substs =
-    [Repro2_types__Topic! -> [Repro2_main.Topic];
-    Repro2_types__Topic_name! -> [Topic_name; Repro2_main.Topic_name];
-    Repro2_main!.Topic_name -> [Topic_name];
-    Repro2_types!.Topic_name -> [Topic_name];
-    Repro2_types__!.Topic -> [Repro2_main.Topic];
-    Repro2_types__!.Topic_name ->
+    [Repro2_types__Topic -> [Repro2_main.Topic];
+    Repro2_types__Topic_name -> [Topic_name; Repro2_main.Topic_name];
+    Repro2_main.Topic_name -> [Topic_name];
+    Repro2_types.Topic_name -> [Topic_name];
+    Repro2_types__.Topic -> [Repro2_main.Topic];
+    Repro2_types__.Topic_name ->
       [Repro2_types__Topic_name; Repro2_main.Topic_name]]
     }
   # discourse-recap - U
@@ -212,12 +212,12 @@ expected `Repro2_main.Topic.t -> Repro2_main.Topic_name.t option`.
   { u_paths =
     [];
     substs =
-    [Repro2_types__Topic! -> [Repro2_main.Topic];
-    Repro2_types__Topic_name! -> [Topic_name; Repro2_main.Topic_name];
-    Repro2_main!.Topic_name -> [Topic_name];
-    Repro2_types!.Topic_name -> [Topic_name];
-    Repro2_types__!.Topic -> [Repro2_main.Topic];
-    Repro2_types__!.Topic_name ->
+    [Repro2_types__Topic -> [Repro2_main.Topic];
+    Repro2_types__Topic_name -> [Topic_name; Repro2_main.Topic_name];
+    Repro2_main.Topic_name -> [Topic_name];
+    Repro2_types.Topic_name -> [Topic_name];
+    Repro2_types__.Topic -> [Repro2_main.Topic];
+    Repro2_types__.Topic_name ->
       [Repro2_types__Topic_name; Repro2_main.Topic_name]] }
   # discourse-recap - D
   Final D:
@@ -226,12 +226,12 @@ expected `Repro2_main.Topic.t -> Repro2_main.Topic_name.t option`.
     paths =
     ;
     substs =
-    [Repro2_types__Topic! -> [Repro2_main.Topic];
-    Repro2_types__Topic_name! -> [Topic_name; Repro2_main.Topic_name];
-    Repro2_main!.Topic_name -> [Topic_name];
-    Repro2_types!.Topic_name -> [Topic_name];
-    Repro2_types__!.Topic -> [Repro2_main.Topic];
-    Repro2_types__!.Topic_name ->
+    [Repro2_types__Topic -> [Repro2_main.Topic];
+    Repro2_types__Topic_name -> [Topic_name; Repro2_main.Topic_name];
+    Repro2_main.Topic_name -> [Topic_name];
+    Repro2_types.Topic_name -> [Topic_name];
+    Repro2_types__.Topic -> [Repro2_main.Topic];
+    Repro2_types__.Topic_name ->
       [Repro2_types__Topic_name; Repro2_main.Topic_name]]
     }
   # discourse-recap - U
@@ -239,12 +239,12 @@ expected `Repro2_main.Topic.t -> Repro2_main.Topic_name.t option`.
   { u_paths =
     [];
     substs =
-    [Repro2_types__Topic! -> [Repro2_main.Topic];
-    Repro2_types__Topic_name! -> [Topic_name; Repro2_main.Topic_name];
-    Repro2_main!.Topic_name -> [Topic_name];
-    Repro2_types!.Topic_name -> [Topic_name];
-    Repro2_types__!.Topic -> [Repro2_main.Topic];
-    Repro2_types__!.Topic_name ->
+    [Repro2_types__Topic -> [Repro2_main.Topic];
+    Repro2_types__Topic_name -> [Topic_name; Repro2_main.Topic_name];
+    Repro2_main.Topic_name -> [Topic_name];
+    Repro2_types.Topic_name -> [Topic_name];
+    Repro2_types__.Topic -> [Repro2_main.Topic];
+    Repro2_types__.Topic_name ->
       [Repro2_types__Topic_name; Repro2_main.Topic_name]] }
   # discourse-recap - D
   Final D:
@@ -253,12 +253,12 @@ expected `Repro2_main.Topic.t -> Repro2_main.Topic_name.t option`.
     paths =
     ;
     substs =
-    [Repro2_types__Topic! -> [Repro2_main.Topic];
-    Repro2_types__Topic_name! -> [Topic_name; Repro2_main.Topic_name];
-    Repro2_main!.Topic_name -> [Topic_name];
-    Repro2_types!.Topic_name -> [Topic_name];
-    Repro2_types__!.Topic -> [Repro2_main.Topic];
-    Repro2_types__!.Topic_name ->
+    [Repro2_types__Topic -> [Repro2_main.Topic];
+    Repro2_types__Topic_name -> [Topic_name; Repro2_main.Topic_name];
+    Repro2_main.Topic_name -> [Topic_name];
+    Repro2_types.Topic_name -> [Topic_name];
+    Repro2_types__.Topic -> [Repro2_main.Topic];
+    Repro2_types__.Topic_name ->
       [Repro2_types__Topic_name; Repro2_main.Topic_name]]
     }
   "Repro2_main.Topic.t -> Repro2_main.Topic_name.t option"

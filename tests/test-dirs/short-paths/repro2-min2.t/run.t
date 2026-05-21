@@ -137,20 +137,20 @@ FIXME: Expected: "M.A.t -> int".
     B [Priv__b!; Layer!.B];
     B.f [Priv__b!.f];
     substs =
-    [Priv__a! -> [M.A];
-    Priv__b! -> [M.B];
-    Layer!.B -> [Priv__b];
-    M!.B -> [B]]
+    [Priv__a -> [M.A];
+    Priv__b -> [B; M.B];
+    Layer.B -> [Priv__b];
+    M.B -> [B]]
     }
   # discourse-recap - U
   U at start of D.of_U:
   { u_paths =
     [];
     substs =
-    [Priv__a! -> [M.A];
-    Priv__b! -> [M.B];
-    Layer!.B -> [Priv__b];
-    M!.B -> [B]] }
+    [Priv__a -> [M.A];
+    Priv__b -> [B; M.B];
+    Layer.B -> [Priv__b];
+    M.B -> [B]] }
   # discourse-recap - D
   Final D:
   Discourse {
@@ -158,9 +158,9 @@ FIXME: Expected: "M.A.t -> int".
     paths =
     ;
     substs =
-    [Priv__a! -> [M.A];
-    Priv__b! -> [M.B];
-    Layer!.B -> [Priv__b];
-    M!.B -> [B]]
+    [Priv__a -> [M.A];
+    Priv__b -> [B; M.B];
+    Layer.B -> [Priv__b];
+    M.B -> [B]]
     }
   "M.A.t -> int"

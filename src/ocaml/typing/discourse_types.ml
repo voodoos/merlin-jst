@@ -161,7 +161,7 @@ let singleton lid path = Lid_trie.trie_of_lid lid (Paths.singleton path)
 
 let pp = Lid_trie.pp_seq
 
-type discourse = { paths : t; substs : Lid_set.t Path.Map.t }
+type discourse = { paths : t; substs : Lid_set.t Lid_map.t }
 
 let pp_map fmt t =
   let pp_sep fmt () = Format.fprintf fmt ";@ " in
