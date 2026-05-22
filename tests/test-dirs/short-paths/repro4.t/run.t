@@ -18,14 +18,6 @@ Build the repro4_priv library (no dependencies).
 
 Build the repro4_other library (no dependencies).
   $ cat > other/repro4_other__.ml-gen << 'EOF'
-  > module No_direct_access_to_repro4_other = struct
-  >   module Repro4_other = No_such_module
-  >   module Repro4_other__Kind = No_such_module
-  > end
-  > 
-  > (** @canonical Repro4_other.Repro4_other *)
-  > module Repro4_other = Repro4_other
-  > 
   > (** @canonical Repro4_other.Kind *)
   > module Kind = Repro4_other__Kind
   > EOF
@@ -55,23 +47,9 @@ Build the repro4 library (depends on repro4_priv and repro4_other).
   $ $OCAMLC -I src -I priv -I other -open Repro4__ \
   >   -o src/repro4.cmo -c -impl src/repro4.ml
 
-Build the repro4_standalone library (depends on repro4).
-  $ cat > usage/repro4_standalone__.ml-gen << 'EOF'
-  > (** @canonical Repro4_standalone.Usage *)
-  > module Usage = Repro4_standalone__Usage
-  > EOF
-
-  $ $OCAMLC -w -49 -no-alias-deps -o usage/repro4_standalone__.cmo \
-  >   -c -impl usage/repro4_standalone__.ml-gen
-  $ $OCAMLC -I usage -I src -H priv -H other -open Repro4_standalone__ \
-  >   -o usage/repro4_standalone__Usage.cmi -c -intf usage/usage.mli
-  $ $OCAMLC -I usage -I src -H priv -H other -open Repro4_standalone__ \
-  >   -o usage/repro4_standalone.cmo -c -impl usage/repro4_standalone.ml
-
 Create a .merlin in usage/ mirroring what dune would generate.
   $ cat > usage/.merlin << 'EOF'
   > FLG -short-paths -nostdlib
-  > FLG -open Repro4_standalone__
   > B .
   > BH ../priv
   > BH ../other
