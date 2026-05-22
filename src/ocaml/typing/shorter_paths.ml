@@ -157,19 +157,9 @@ let pp_table fmt t =
 
 let normalize_type_path = Out_type.normalize_type_path ~cache:false
 
-let rec apply_one_substitution ~target ~replacements
-    (Trie (paths, children) as t : Lid_trie.t) =
-  let continue () =
-    let children =
-      String_map.filter_map
-        (fun _ t ->
-          let result = apply_one_substitution ~target ~replacements t in
-          if Lid_trie.is_empty result then None else Some result)
-        children
-    in
-    Lid_trie.Trie (paths, children)
-  in
+let apply_one_substitution ~target ~replacements (t : Lid_trie.t) =
   match Lid_trie.reach t target with
+  | None -> Lid_trie.empty
   | Some (Trie (paths, children)) ->
     let new_lids =
       Lid_set.fold
@@ -177,8 +167,7 @@ let rec apply_one_substitution ~target ~replacements
           Lid_trie.union acc @@ Lid_trie.trie_of_lid ~children lid paths)
         replacements Lid_trie.empty
     in
-    Lid_trie.union new_lids @@ continue ()
-  | None -> continue ()
+    new_lids
 
 let apply_substitutions substs t =
   Lid_map.fold
