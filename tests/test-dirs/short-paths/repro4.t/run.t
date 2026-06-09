@@ -56,7 +56,8 @@ Create a .merlin in usage/ mirroring what dune would generate.
   > B ../src
   > EOF
 
-Then the following test should return Repro4__.Kind.t or Repro4.Kind.t
+Then the following test should return Repro4__.Kind.t but Repro4.Kind.t is not
+the same type. There is no good public name for this type.
   $ $MERLIN single type-enclosing -position 1:34 -index 0 \
   > -filename usage/usage.ml <usage/usage.ml | jq '.value[0].type'
   "'a Repro4__.Kind.t"
