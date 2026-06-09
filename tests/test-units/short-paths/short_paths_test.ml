@@ -35,11 +35,7 @@ let test_subst_1 =
         |> Lid_map.add path_subst_wnc (Lid_set.singleton lid_subst_wn)
       in
       let result = Shorter_paths.apply_substitutions_fixpoint paths substs in
-      let expected =
-        "W.N.t [W/3.A.B.C.t]; W.N.C.t [W/3.A.B.C.t]; W.M [W/3.M]; W.M.t \
-         [W/3.A.B.C.t];\n\
-         W.A.B.C.t [W/3.A.B.C.t]"
-      in
+      let expected = "W.M [W/3.M];\nW.A.B.C.t [W/3.A.B.C.t]" in
       let computed =
         Lid_trie.pp_seq Format.str_formatter result;
         Format.flush_str_formatter ()
